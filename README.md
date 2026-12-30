@@ -35,12 +35,12 @@ A self-hosted identity graph for retailers that also fill prescriptions. It work
 
 <a href="https://idgraph.app">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/idgraph-demo-phone.webp">
-    <img src="assets/idgraph-demo-wide.webp" width="100%" alt="The idgraph demo on idgraph.app, with sample data. Aurora Sato's six records link to her household and its screens. After she buys a TV at the register, the living-room TV and Rick's mobile social ads are marked out of ad files.">
+    <source media="(max-width: 600px)" srcset="assets/idgraph-phone.svg">
+    <img src="assets/idgraph-wide.svg" width="100%" alt="idgraph linking twelve made-up records, such as a loyalty card, a store register and a TV sign-in, to two people, Aurora and Rick Sato, and to their household. When Aurora buys a TV at the store, the whole household leaves the TV ad audience. Her pharmacy record is kept apart, with no links.">
   </picture>
 </a>
 
-<sub>The live demo, with sample data. Aurora buys a TV at the register, so the next TV and social ad files leave out her whole home. Email still follows each person's own choice.</sub>
+<sub>A made-up household from the demo. Aurora buys a TV at the register, so the next TV ad file leaves out her whole home. Her pharmacy record has no links.</sub>
 
 - **Matching:** exact identifiers match on keyed HMAC tokens. Less certain pairs get a Fellegi–Sunter-style log-odds score, and the ones in the grey zone go to a person to decide.
 - **Shared values:** a till login like `register104@store.com` can glue thousands of strangers together. idgraph looks at how many records share a value, and at the entropy of the names and birth dates behind it, then sets it aside.
@@ -54,22 +54,56 @@ It's at an early stage, before its first paying customer.
 
 ## Sentinel
 
-AI for offices that can't send their files to a cloud model. The models, the search index and the documents all sit on one computer in the customer's building. I build it at [Custodia](https://custodia-privacy.com/).
+AI for offices that can't send their files to a cloud model. The models, the search index and the records all sit on one computer in the customer's building. I build it at [Custodia](https://custodia-privacy.com/).
 
-<a href="https://sentinel-vault.io/"><img src="assets/vault-answer.webp" width="100%" alt="Sentinel Vault answering a question about a fictional family's papers, with a page cited for each line"></a>
+### Sentinel EMR
 
-<sub>Sentinel Vault, with the sample archive of a fictional family.</sub>
+Everything a clinical practice runs on, on its own server. It's in clinical use.
+
+<a href="https://sentinel-emr.io/"><img src="assets/sentinel-emr.webp" width="100%" alt="Sentinel EMR home page: the week's sessions, items that need attention, the Troi assistant, to-dos and a billing chart"></a>
+
+<table>
+<tr><td width="50%" valign="top"><a href="assets/emr-schedule.webp"><img src="assets/emr-schedule.webp" width="100%" alt="Sentinel EMR week calendar with two booking requests waiting for approval"></a><br><sub>Scheduling, with requests to approve</sub></td><td width="50%" valign="top"><a href="assets/emr-note.webp"><img src="assets/emr-note.webp" width="100%" alt="Sentinel EMR note editor showing an unsigned AI-generated draft"></a><br><sub>An AI draft, waiting for review and a signature</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="assets/emr-client.webp"><img src="assets/emr-client.webp" width="100%" alt="Sentinel EMR client record with upcoming session, notes and balance"></a><br><sub>The client record</sub></td><td width="50%" valign="top"><a href="assets/emr-documents.webp"><img src="assets/emr-documents.webp" width="100%" alt="Sentinel EMR documents page with two consent forms awaiting signature"></a><br><sub>Documents out for signature</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="assets/emr-billing.webp"><img src="assets/emr-billing.webp" width="100%" alt="Sentinel EMR billing page with totals and a list of charges"></a><br><sub>Invoices and payments</sub></td><td width="50%" valign="top"><a href="assets/emr-branding.webp"><img src="assets/emr-branding.webp" width="100%" alt="Sentinel EMR appearance settings with a live preview and theme presets"></a><br><sub>Themes built from one brand color</sub></td></tr>
+</table>
+
+<sub>The current build, with a fictional practice. Click a screen to enlarge it.</sub>
+
+- **Booking and calendar:** clients request a time and the clinician approves it. Sentinel can read busy times from outside calendars, and it drops titles, guests and places as it reads the file.
+- **Video visits:** self-hosted Jitsi. Every guest waits in a lobby until the host lets them in, even if they arrive first. That took a custom Prosody module, because stock Jitsi only turns the lobby on by hand.
+- **Notes:** with consent, a session is transcribed and drafted by local models. A second check compares the draft with the transcript using plain string matching, with no model involved, and flags lines to review. In our tests the model wrote "no risk" when risk had never come up. The clinician edits and signs, and the note is locked as a PDF.
+- **Troi, the assistant:** when you ask about a client, the model never writes the answer you see. It picks numbered sentences from the notes, and Sentinel shows the stored sentence in quotes. Anything it can't match is dropped.
+- **Paperwork:** intake forms, a client portal, and document signing built in.
+- **Billing:** invoices, receipts and payment tracking, with Stripe if the practice wants it.
+- **Audit:** a hash-chained, append-only log, and optional security keys for sign-in.
+
+### Also on Sentinel
 
 - **[Sentinel Vault](https://sentinel-vault.io/)** answers questions about wills, trusts and other family papers. Every line cites a page, and each quote is checked word for word against that page before it's shown. It also works out which version of a document was in force on a given date. It's a working demo, with no customers yet.
-- **[Sentinel EMR](https://sentinel-emr.io/)** runs a clinical practice: booking, records, billing and video visits on the practice's own server. With consent, it transcribes a session locally and drafts the note. The clinician edits and signs it. It's in clinical use.
+- **Sentinel Workspace** brings the same base to law firms and consultancies: projects, companies, conflict checks, and Word, Excel and PowerPoint files edited in the browser. It's in development.
 
 ## pagebolt.dev
 
 A browser API for people and agents: screenshots, PDFs, automation and narrated demo videos. Agents reach it through [pagebolt-mcp](https://github.com/Custodia-Admin/pagebolt-mcp), over HTTP or stdio.
 
-<a href="https://pagebolt.dev"><img src="assets/pagebolt-demo.webp" width="100%" alt="In the pagebolt dashboard, Claude is asked for a narrated demo of Hugging Face. It inspects the page, calls record_video, and the finished video plays."></a>
+<a href="https://custodia-admin.github.io/Portfolio/assets/pagebolt-tour.mp4"><img src="assets/pagebolt-demo.webp" width="100%" alt="A narrated pagebolt tour of my portfolio. It highlights the consent switches, turns advertising off, points at the policy rule that blocks a betting offer, changes one answer so the decision flips, then opens the agent view. The spoken words appear underneath."></a>
 
-<sub>Claude gets a short prompt, inspects the page for real selectors, calls <code>record_video</code>, and the finished video plays. Sped up and without the narration. <a href="https://pagebolt.dev/pagebolt-demo.mp4">Watch the full version with sound</a>.</sub>
+**[▶ Play it with sound](https://custodia-admin.github.io/Portfolio/assets/pagebolt-tour.mp4)**
+
+<sub>pagebolt.dev recorded this tour of my portfolio from one API call. The voice, music, highlights, notes, cursor, title cards and browser frame are all options in the request. I added the waveform and captions here because images on GitHub are silent.</sub>
+
+Each step is a small JSON object, and the voice is timed to start with it:
+
+```json
+{
+  "action": "highlight",
+  "selector": "#rego",
+  "style": "glide",
+  "label": "So this rule says no",
+  "narration": "So this rule says no."
+}
+```
 
 - **Pages as text:** `observe_page` turns a page into a numbered list of controls with roles, names and selectors, so an agent can act without reading a screenshot. This is part of what it returns for my portfolio:
 
