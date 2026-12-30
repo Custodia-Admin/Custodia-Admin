@@ -1,0 +1,37 @@
+name: Ask the policy engine
+description: Make up a person, pick a use, and Open Policy Agent decides.
+title: "Can we use this person's data?"
+body:
+  - type: markdown
+    attributes:
+      value: Make up a person. The policy replies here in under a minute. This opens a public issue under your GitHub name, so don't describe anyone real.
+  - type: dropdown
+    id: use
+    attributes:
+      label: What do you want to use their data for?
+      options: [Personalized ads, Betting offers, AI training]
+    validations: {required: true}
+  - type: dropdown
+    id: answer
+    attributes:
+      label: What did they answer?
+      options: ["Yes", "No", "They haven't answered"]
+    validations: {required: true}
+  - type: dropdown
+    id: age
+    attributes:
+      label: How old are they?
+      options: ["16", "17", "18", "34", "52"]
+    validations: {required: true}
+  - type: dropdown
+    id: region
+    attributes:
+      label: Where do they live?
+      options: [Europe, US]
+    validations: {required: true}
+  - type: dropdown
+    id: excluded
+    attributes:
+      label: Have they excluded themselves from gambling?
+      options: ["No", "Yes"]
+    validations: {required: true}

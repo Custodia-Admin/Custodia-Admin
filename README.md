@@ -1,21 +1,75 @@
 <a href="https://custodia-admin.github.io/Portfolio/">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/header-small.svg">
-    <img src="assets/header.svg" width="100%" alt="Federico Brooks, product leader who still builds. Dots, each a request to use someone's data, move toward four switches: analytics, personalization, advertising and AI training. White dots pass, yellow dots are turned away.">
+    <img src="assets/header.svg" width="100%" alt="Federico Brooks. I run product. I also built the policy engine. Dots, each a request to use one person's data, pass three checks: safety, their answer and their region. Some reach personalized ads, betting offers or AI training. Some are turned away, and some move to general ads instead.">
   </picture>
 </a>
 
-<sub>Each dot is a request to use one person's data. Yellow ones get turned away. <a href="https://custodia-admin.github.io/Portfolio/">On my portfolio</a> you can work the switches yourself.</sub>
+<sub>Each dot is a request to use one made-up person's data, and <a href="policy/decide.rego">this policy</a> decided where it goes. Yellow dots were turned away or moved to general ads, sometimes after the person said yes.</sub>
 
 I'm a product leader in data privacy and AI, and I build my own products too. AI agents write most of the code. I set the goals, the rules and the bar for release. The agent that builds a change never approves it.
 
 **[Portfolio](https://custodia-admin.github.io/Portfolio/)** &nbsp;·&nbsp; **[Email](mailto:federico.alan.brooks@gmail.com)**
 
+## Would you let it through?
+
+Four made-up people use a sports app. Guess, then open each one.
+
+<details>
+<summary><b>Ben, 41, says yes to betting offers.</b> He has also excluded himself from gambling.</summary>
+<br>
+
+**No betting offers.** His self-exclusion outranks his yes.
+
+```rego
+protection := "They are self-excluded from gambling, and that outranks any answer." if {
+	input.use == "betting_offers"
+	input.self_excluded
+}
+```
+
+</details>
+
+<details>
+<summary><b>Emma, 52, lives in Europe.</b> She never answered the question about personalized ads.</summary>
+<br>
+
+**General ads instead.** This app's policy treats no answer as a no in Europe, so she moves to a different audience.
+
+</details>
+
+<details>
+<summary><b>Chloe, 29, lives in the US.</b> She never answered it either.</summary>
+<br>
+
+**Personalized ads.** In the US, this app's policy allows it until she says no.
+
+```rego
+region_allows if {
+	input.use == "personalized_ads"
+	input.region == "US"
+}
+```
+
+</details>
+
+<details>
+<summary><b>Dev, 16, says yes to AI training.</b></summary>
+<br>
+
+**Left out of AI training.** He's under 18, and that outranks his yes.
+
+</details>
+
+**[Make up your own person and ask the engine](https://github.com/Custodia-Admin/Custodia-Admin/issues/new?template=ask.yml)**
+
+It opens a public issue, runs the policy in Open Policy Agent and replies there. You need to be signed in to GitHub.
+
 ## pagebolt.dev
 
 One API for screenshots, PDFs, browser automation and demo videos. AI agents call it as a tool through [pagebolt-mcp](https://github.com/Custodia-Admin/pagebolt-mcp), which has had more than 8,400 npm downloads since February 2026.
 
-This is how an agent sees the switches above when it opens my portfolio. The full answer is about 600 tokens.
+This is part of what an agent gets back when it opens my portfolio. The full answer is about 600 tokens.
 
 ```html
 [7]<button>Agent view</button>

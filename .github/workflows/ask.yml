@@ -1,0 +1,38 @@
+name: Ask the policy engine
+on:
+  issues: {types: [opened]}
+  push: {paths: ["policy/**", ".github/workflows/ask.yml"]}
+permissions: {contents: read}
+env: {OPA_VERSION: v1.23.3, OPA_SHA256: eb9f15fa31dcef64b0becae753dbd3e27ec6fe7641748614d4ea7903af50bd1c}
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - &opa
+        name: Install Open Policy Agent
+        run: |
+          mkdir -p "$HOME/bin" && curl -sSfL -o "$HOME/bin/opa" "https://github.com/open-policy-agent/opa/releases/download/$OPA_VERSION/opa_linux_amd64_static"
+          echo "$OPA_SHA256  $HOME/bin/opa" | sha256sum -c - && chmod +x "$HOME/bin/opa" && echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: opa test policy -v && python3 policy/answer_test.py
+  answer:
+    if: github.event_name == 'issues' && contains(github.event.issue.body, '### What do you want to use their data for?')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read, issues: write}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - *opa
+      - name: Decide and reply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 policy/answer.py > reply.md
+          gh issue comment "$ISSUE" --body-file reply.md
+          gh issue close "$ISSUE"
+          gh issue lock "$ISSUE"
