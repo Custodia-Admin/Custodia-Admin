@@ -1,7 +1,7 @@
 <a href="https://custodia-admin.github.io/Portfolio/">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/header-small.svg">
-    <img src="assets/header.svg" width="100%" alt="Federico Brooks. I run product. I also built the policy engine. Dots, each a request to use one person's data, pass three checks: safety, their answer and their region. Some reach personalized ads, betting offers or AI training. Some are turned away, and some move to general ads instead.">
+    <source media="(max-width: 600px)" srcset="assets/policy-phone.svg">
+    <img src="assets/policy-wide.svg" width="100%" alt="Federico Brooks. Privacy-minded product builder. Founder of Custodia, Sentinel and idgraph. Dots, each a request to use one person's data, pass three checks: safety, their answer and their region. Some reach personalized ads, betting offers or AI training. Some are turned away, and some move to general ads instead.">
   </picture>
 </a>
 
@@ -10,6 +10,14 @@
 I'm a product leader in data privacy and AI, and I build my own products too. AI agents write most of the code. I set the goals, the rules and the bar for release. The agent that builds a change never approves it.
 
 **[Portfolio](https://custodia-admin.github.io/Portfolio/)** &nbsp;·&nbsp; **[Email](mailto:federico.alan.brooks@gmail.com)**
+
+## What I've founded
+
+**[Sentinel](https://try-sentinel.custodia-privacy.com/)** is AI that runs on a computer in the customer's own office, for organizations that can't send their data to cloud AI. The version for clinical practices is in clinical use.
+
+**[idgraph](https://idgraph.app)** is an identity graph for retailers that also fill prescriptions. It links loyalty, store and web records into people and households, and shows why each match was made. It's designed to keep pharmacy and clinic records out of marketing. It's at an early stage, before its first paying customer.
+
+**[Custodia](https://custodia-privacy.com/)** is my consulting company for private AI: local models, document search and permissions for agents.
 
 ## Would you let it through?
 
@@ -69,7 +77,7 @@ It opens a public issue, runs the policy in Open Policy Agent and replies there.
 
 One API for screenshots, PDFs, browser automation and demo videos. AI agents call it as a tool through [pagebolt-mcp](https://github.com/Custodia-Admin/pagebolt-mcp), which has had more than 8,400 npm downloads since February 2026.
 
-This is part of what an agent gets back when it opens my portfolio. The full answer is about 600 tokens.
+This is part of what an agent gets back when it opens my portfolio, where the switches belong to a demo. The full answer is about 600 tokens.
 
 ```html
 [7]<button>Agent view</button>

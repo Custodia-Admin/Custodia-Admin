@@ -9,12 +9,12 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 FONT = os.environ.get("FONT", os.path.expanduser("~/Projects/Portfolio/assets/fonts/instrument-sans.woff2"))
 FIELD, HOLD, INK, WAIT = "#1238e0", "#ffc53d", "#10151c", "#a9b8ff"
-NAME, TAG = "Federico Brooks", ["I run product.", "I also built the policy engine."]
+NAME, TAG = "Federico Brooks", ["Privacy-minded product builder.", "Founder of Custodia, Sentinel and idgraph."]
 CHECKS = ["Safety", "Answer", "Region"]
 STOPS = {"protections": 0, "answer": 1, "region": 2}
 PILLS = ["Personalized ads", "General ads", "Betting offers", "AI training"]
 LANE = {"personalized_ads": 0, "betting_offers": 2, "ai_training": 3}
-ALT = ("Federico Brooks. I run product. I also built the policy engine. Dots, each a request to use one person's data, pass three checks: safety, "
+ALT = ("Federico Brooks. Privacy-minded product builder. Founder of Custodia, Sentinel and idgraph. Dots, each a request to use one person's data, pass three checks: safety, "
        "their answer and their region. Some reach personalized ads, betting offers or AI training. Some are turned away, and some move to general ads instead.")
 
 def people(n):
@@ -34,7 +34,7 @@ def font(weight, width, text):
     return "data:font/woff2;base64," + base64.b64encode(b.getvalue()).decode()
 
 def draw(path, W, H, crowd, lanes, gates, gate, pill, ph, label, checks, r, texts, radius):
-    rnd = random.Random(5); L, R = pill; end = L + 24; gw, gh = gate; dots = []; frames = {}
+    rnd = random.Random(5); L, R = pill; end = round(L - r * 2.5); gw, gh = gate; dots = []; frames = {}
     pct = lambda x: 88 * (x + 12) / (end + 12)
     def at(p, x, y, fill=None, scale=None): return f"{p:.1f}%{{transform:translate({x},{y}){f' scale({scale})' if scale is not None else ''}{f';fill:{fill}' if fill else ''}}}"
     merge = gates[0] - gw * 5
@@ -49,12 +49,12 @@ def draw(path, W, H, crowd, lanes, gates, gate, pill, ph, label, checks, r, text
             v["k"] = gates[k] - gw - (rnd.uniform(.35, .95) * (gates[0] * .75) if k == 0 else rnd.uniform(.4, .8) * (gates[1] - gates[0]))
         if name not in frames:
             f = [at(0, "-12px", "var(--a)", WAIT), at(pct(merge), f"{merge:.0f}px", "var(--l)", WAIT)]
-            if name == "ok": f += [at(pct(gates[2]), f"{gates[2]:.0f}px", "var(--l)", WAIT), at(pct(gates[2]) + 4, f"{gates[2] + (end + 12) * .045:.0f}px", "var(--l)", "#fff"), at(88, f"{end}px", "var(--l)", "#fff"), at(100, f"{end}px", "var(--l)", "#fff")]
+            if name == "ok": f += [at(pct(gates[2]), f"{gates[2]:.0f}px", "var(--l)", WAIT), at(pct(gates[2]) + 4, f"{gates[2] + (end + 12) * .045:.0f}px", "var(--l)", "#fff"), at(88, f"{end}px", "var(--l)", "#fff", 1), at(90, f"{end}px", "var(--l)", "#fff", 0), at(100, f"{end}px", "var(--l)", "#fff", 0)]
             else:
                 g = gates[k] - gw / 2 - r - 1; p = pct(g)
                 f += [at(p - 1, f"{g - (end + 12) / 88:.0f}px", "var(--l)", WAIT), at(p, f"{g:.0f}px", "var(--l)", HOLD)]
-                if name.startswith("move"): f += [at(p + 6, f"{g - gw:.0f}px", "calc(var(--b) - 12px)", HOLD), at(p + 8, f"{g + gw:.0f}px", "var(--b)", HOLD), at(min(96, p + 8 + pct(end) - pct(g + gw)), f"{end}px", "var(--b)", HOLD), at(100, f"{end}px", "var(--b)", HOLD)]
-                else: f += [at(p + 4, f"{g - gw:.0f}px", "var(--b)", HOLD), at(p + 24, "calc(var(--k) + 14px)", "var(--b)", HOLD, 1), at(p + 28, "var(--k)", "var(--b)", HOLD, 0), at(100, "var(--k)", "var(--b)", HOLD, 0)]
+                if name.startswith("move"): f += [at(p + 6, f"{g - gw:.0f}px", "calc(var(--b) - 12px)", HOLD), at(p + 8, f"{g + gw:.0f}px", "var(--b)", HOLD), at(min(96, p + 8 + pct(end) - pct(g + gw)), f"{end}px", "var(--b)", HOLD, 1), at(98, f"{end}px", "var(--b)", HOLD, 0), at(100, f"{end}px", "var(--b)", HOLD, 0)]
+                else: f += [at(p + 4, f"{g - gw:.0f}px", "var(--b)", HOLD), at(min(95, p + 24), "calc(var(--k) + 14px)", "var(--b)", HOLD, 1), at(min(98, p + 28), "var(--k)", "var(--b)", HOLD, 0), at(100, "var(--k)", "var(--b)", HOLD, 0)]
             frames[name] = "@keyframes " + name + "{" + "".join(f) + "}"
         style = ";".join(f"--{q}:{z:.0f}px" for q, z in v.items())
         dots.append(f'<circle r="{r}" style="{style};animation:{name} {d:.2f}s linear -{rnd.uniform(0, d):.2f}s infinite"/>')
@@ -64,7 +64,7 @@ def draw(path, W, H, crowd, lanes, gates, gate, pill, ph, label, checks, r, text
         for i in (0, 2, 3): art += f'<rect x="{x - gw / 2}" y="{lanes[i] - gh / 2}" width="{gw}" height="{gh}" rx="{gw / 2}" fill="#fff"/>'
     for i, (y, name) in enumerate(zip(lanes, PILLS)):
         bg, fg = (HOLD, INK) if i == 1 else ("#fff", FIELD)
-        art += f'<rect x="{L}" y="{y - ph / 2}" width="{R - L}" height="{ph}" rx="{ph / 2}" fill="{bg}" stroke="{FIELD}" stroke-width="{r * 5}" paint-order="stroke"/><text x="{(L + R) / 2}" y="{y + label * .35:.1f}" text-anchor="middle" class="p" font-size="{label}" fill="{fg}">{name}</text>'
+        art += f'<rect x="{L}" y="{y - ph / 2}" width="{R - L}" height="{ph}" rx="{ph / 2}" fill="{bg}"/><text x="{(L + R) / 2}" y="{y + label * .35:.1f}" text-anchor="middle" class="p" font-size="{label}" fill="{fg}">{name}</text>'
     head = "".join(f'<text x="{x}" y="{y}" text-anchor="{an}" class="{c}" font-size="{s}">{t}</text>' for x, y, an, c, s, t in texts)
     css = (f"@font-face{{font-family:H;src:url({font(600, 76, NAME)})}}@font-face{{font-family:T;src:url({font(500, 100, ''.join(TAG + CHECKS) + ' ')})}}@font-face{{font-family:P;src:url({font(600, 86, ''.join(PILLS))})}}"
            ".h{font-family:H,sans-serif;fill:#fff;letter-spacing:-.04em}.t{font-family:T,sans-serif;fill:#fff}.p{font-family:P,sans-serif}" + f"circle{{fill:{WAIT}}}" + "".join(frames.values()) +
@@ -73,7 +73,7 @@ def draw(path, W, H, crowd, lanes, gates, gate, pill, ph, label, checks, r, text
     print(path, os.path.getsize(path) // 1024, "KB", sorted(frames))
 
 crowd = people(280)
-draw("assets/header.svg", 1280, 500, crowd, [238, 306, 374, 442], [520, 670, 820], (10, 50), (980, 1232), 46, 21, (194, 20), 3.6,
+draw("assets/policy-wide.svg", 1280, 500, crowd, [238, 306, 374, 442], [520, 670, 820], (10, 50), (980, 1232), 46, 21, (194, 20), 3.6,
      [(44, 122, "start", "h", 112, NAME), (1232, 86, "end", "t", 28, TAG[0]), (1232, 122, "end", "t", 28, TAG[1])], 12)
-draw("assets/header-small.svg", 720, 720, crowd[:150], [310, 416, 522, 628], [146, 260, 374], (12, 76), (452, 688), 70, 28, (244, 28), 5,
-     [(34, 108, "start", "h", 108, NAME), (36, 164, "start", "t", 30, " ".join(TAG))], 20)
+draw("assets/policy-phone.svg", 720, 764, crowd[:150], [354, 460, 566, 672], [146, 260, 374], (12, 76), (452, 688), 70, 28, (290, 28), 5,
+     [(34, 108, "start", "h", 108, NAME), (36, 162, "start", "t", 32, TAG[0]), (36, 204, "start", "t", 32, TAG[1])], 20)
