@@ -9,7 +9,7 @@
 
 I work on the systems that decide what a company may do with a person's data: consent, preferences, policy and identity. I also build my own products. This page covers how they work.
 
-**[Portfolio](https://custodia-admin.github.io/Portfolio/)** &nbsp;·&nbsp; **[Email](mailto:federico.alan.brooks@gmail.com)**
+**[Portfolio](https://custodia-admin.github.io/Portfolio/)** &nbsp;·&nbsp; **[Résumé](https://custodia-admin.github.io/Portfolio/Federico%20Brooks%20-%20Resume%20-%202026.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/federico-brooks)** &nbsp;·&nbsp; **[Email](mailto:federico.alan.brooks@gmail.com)**
 
 ## The agent pipeline I build with
 
