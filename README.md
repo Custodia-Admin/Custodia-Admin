@@ -34,7 +34,7 @@ Indoor cycling through real places, in the browser, on your own smart trainer. T
 
 <a href="https://velo-trainer.pages.dev"><img src="assets/velo-perugia.jpg" width="100%" alt="Velo: riding along the Tiber river park in Perugia at golden hour, with speed, power and gradient on screen"></a>
 
-Velo is a fork of [GlobeRide](https://github.com/masonwyatt23/globeride) by Mason Wyatt, which provides the trainer control, the physics and the ride export.
+Velo is a fork of [GlobeRide](https://github.com/masonwyatt23/globeride) by Mason Wyatt. The trainer control, physics and ride export come from GlobeRide. I added the 3D worlds.
 
 **[Ride it](https://velo-trainer.pages.dev)** &nbsp;·&nbsp; **[Velo source](https://github.com/Custodia-Admin/velo)**
 
