@@ -1,0 +1,16 @@
+name: Update the download chart
+on:
+  schedule: [{cron: "20 5 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: pip install -q fonttools==4.60.1 brotli==1.1.0 && python draw/downloads.py
+      - run: |
+          git diff --quiet assets && exit 0
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Update the download chart" assets && git push
